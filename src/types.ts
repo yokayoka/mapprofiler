@@ -68,3 +68,29 @@ export interface TileLayerConfig {
   attribution: LocalizedText;
   maxZoom: number;
 }
+
+/**
+ * アプリ起動時に渡すデータセット構成(005-public-and-protected-editions)。公開版は公開データのみ、
+ * 研究版は公開データに研究限定データ(豪雨後DEM等)を結合したものになる。
+ */
+export interface EditionConfig {
+  demDatasets: DemDatasetConfig[];
+  tileLayers: TileLayerConfig[];
+}
+
+/**
+ * 研究限定データ設定(平文)。運用者の手元とGitHub Actions Secretsにのみ存在し、研究版には
+ * パスワードで暗号化した形でのみ同梱する(specs/005 contracts/restricted-config.md)。
+ */
+export interface RestrictedConfig extends EditionConfig {
+  version: 1;
+}
+
+/** 研究限定データ設定の暗号化ファイル(`restricted.enc.json`)の形式。 */
+export interface EncryptedEnvelope {
+  format: "mapprofiler-restricted";
+  version: 1;
+  kdf: { name: "PBKDF2"; hash: "SHA-256"; iterations: number; salt: string };
+  cipher: { name: "AES-GCM"; iv: string };
+  ciphertext: string;
+}

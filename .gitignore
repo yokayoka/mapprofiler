@@ -23,3 +23,7 @@ Thumbs.db
 # Env
 .env
 .env.*
+!.env.research
+
+# 研究限定データ設定(豪雨後DEM等の所在情報。公開リポジトリに含めない — specs/005 research.md R4)
+restricted.config.local.json

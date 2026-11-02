@@ -3,6 +3,10 @@
 能登半島北部を対象とした、複数時期のDEM(数値標高モデル)から任意の測線の断面図を作成するWebGISツールです。
 GitHub Pages上で動作する静的サイトとして実装されています(サーバー処理なし)。
 
+公開版では、一般公開されている **地震前・地震後(豪雨前)の2時期** のDEMで断面図を比較できます。
+豪雨後DEMはデータ配布元の公開了承を得るまで研究目的に限って利用しており、公開版には含めていません
+(005-public-and-protected-editions)。
+
 詳細な仕様は [`specs/001-dem-cross-section/`](./specs/001-dem-cross-section/) を参照してください。
 
 ## 開発者向けセットアップ
@@ -65,6 +69,26 @@ npm run lint
 他のGISソフトウェアにそのまま読み込めます。断面図を作成する前でも、測線さえ指定していれば
 ダウンロード可能です(既存の「測線をKMLでダウンロード」ボタンと同じ条件)。
 
+## 公開版と研究版(005-public-and-protected-editions)
+
+同じコードから2つの版をビルドします。
+
+| 版 | DEM | ビルド | 開発サーバー |
+|---|---|---|---|
+| 公開版 | 地震前・地震後(豪雨前) | `npm run build` → `dist/` | `npm run dev` |
+| 研究版 | 上記 + 豪雨後(パスワード保護) | `npm run build:research` → `dist/research/` | `npm run dev:research` |
+
+- 研究限定データ(豪雨後DEM・豪雨後CS立体図)の定義はリポジトリに含めません。運用者の手元の
+  `restricted.config.local.json` と GitHub Actions Secrets(`RESTRICTED_CONFIG_JSON`)にのみ置き、
+  研究版のビルド時にパスワード(`.env.research.local` / Secret `RESEARCH_PASSWORD`)で暗号化して同梱します。
+  どちらのファイルも `.gitignore` 対象です。**`VITE_` で始まる変数名に秘密情報を入れないでください**
+  (クライアントのバンドルに埋め込まれます)。
+- `npm run build:all` は両版をビルドしたあと `npm run check:leak` で、研究限定データの所在やパスワードが
+  成果物に平文で含まれていないかを検査します。デプロイのワークフローでも同じ検査を行い、違反があれば中止します。
+- 設定ファイルの形式、初回の切替手順、パスワード変更、配布元の了承後に3時期を一般公開する手順は
+  [`specs/005-public-and-protected-editions/quickstart.md`](./specs/005-public-and-protected-editions/quickstart.md)
+  を参照してください。
+
 ## 運用者向け設定
 
 エンドユーザー向けの設定変更UIは提供していません(FR-015)。以下の設定はビルド前に
@@ -88,6 +112,8 @@ export const tileLayerConfig: TileLayerConfig = {
   引き続き利用できます(Edge Cases)。
 
 ### DEMデータセット(`demDatasets`)
+
+ここには一般公開されているデータのみを設定します(研究限定データは上記「公開版と研究版」を参照)。
 
 ```ts
 export const demDatasets: DemDatasetConfig[] = [

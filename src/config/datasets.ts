@@ -28,7 +28,8 @@ export const tileLayers: TileLayerConfig[] = [
       ja: "豪雨後オルソ(2024年9月・国土地理院)",
       en: "Post-rainfall orthophoto (Sep 2024, GSI Japan)",
     },
-    urlTemplate: "https://cyberjapandata.gsi.go.jp/xyz/20240923rain_wajima_0923do_sokuho/{z}/{x}/{y}.png",
+    urlTemplate:
+      "https://cyberjapandata.gsi.go.jp/xyz/20240923rain_wajima_0923do_sokuho/{z}/{x}/{y}.png",
     attribution: {
       ja: "出典: 国土地理院(令和6年9月能登豪雨 災害状況把握用オルソ画像)",
       en: "Source: GSI Japan (damage assessment orthophoto, Sep 2024 Noto heavy rain)",
@@ -81,17 +82,6 @@ export const tileLayers: TileLayerConfig[] = [
     },
     maxZoom: 18,
   },
-  {
-    id: "post-rainfall-cs-1m",
-    label: { ja: "豪雨後CS立体図(1mDEM)", en: "Post-rainfall CS relief map (1m DEM)" },
-    urlTemplate:
-      "https://storage.googleapis.com/mapprofiler-noto-dem/tiles/csmap-afstorm-1m/tiles/{z}/{x}/{y}.webp",
-    attribution: {
-      ja: "出典: 国土交通省北陸地方整備局のDEMより作成",
-      en: "Source: Created from DEM by the Hokuriku Regional Development Bureau, MLIT Japan",
-    },
-    maxZoom: 18,
-  },
 ];
 
 /** 初期表示する背景タイル。ユーザーはレイヤー切替コントロールでいつでも変更できる。 */
@@ -99,18 +89,20 @@ export const defaultTileLayerId: string = "gsi-standard";
 
 /**
  * 比較対象とするDEM(COG)データセット一覧。運用者があらかじめ設定する(FR-006)。
- * 標準構成は「地震前」「地震後・豪雨前」「豪雨後」の3時期を想定するが、可変(spec.md Assumptions)。
+ *
+ * ここには一般公開されているデータ(地震前・地震後)のみを定義する。豪雨後DEMとその派生物
+ * (豪雨後CS立体図)は配布元の公開了承を得るまで研究限定とし、パスワードで暗号化した研究限定
+ * データ設定として研究版にのみ追加する(005-public-and-protected-editions)。研究限定データの
+ * 配信URLをこのファイルやコメントに書かないこと(デプロイ時の誤公開検査で失敗する)。
  *
  * cogUrl は HTTP Range Request と CORS を許可する配信元である必要がある(research.md R2)。
  *
  * 能登北部4市町(輪島市・珠洲市・能登町・穴水町を包含する範囲、EPSG:6675: x -43500〜17500,
  * y 113000〜172500)を対象とする1m解像度DEM(002-expand-northern-noto)。DEM著作権保護の
  * ため、0.5mオリジナル解像度ではなく1mへリサンプルしたものを使用する(constitution.md
- * Technology Constraints)。Google Cloud Storage(公開バケット`mapprofiler-noto-dem`、
+ * Technology Constraints)。Google Cloud Storage(バケット`mapprofiler-noto-dem`、
  * HTTP Range Request・CORS対応済み)でホスティングしている(001 research.md R2、002
- * research.md R9)。町野地区限定版(0.5m、`*_machino.tif`)は同バケットに残置しているが、
- * 本アプリでは参照しない。ローカル動作確認時は `npm run dem:serve` で `dem/cog/` を
- * http://localhost:8787 で配信する構成に切り替えてもよい(町野地区版のみ)。
+ * research.md R9)。
  */
 const GCS_BUCKET_BASE = "https://storage.googleapis.com/mapprofiler-noto-dem";
 
@@ -133,13 +125,5 @@ export const demDatasets: DemDatasetConfig[] = [
     crs: "EPSG:6675",
     resolutionM: 1,
     color: "#DD8452",
-  },
-  {
-    id: "post-rainfall",
-    label: { ja: "豪雨後(2024年)", en: "Post-rainfall (2024)" },
-    cogUrl: `${GCS_BUCKET_BASE}/afstdem_noto_north_1m.tif`,
-    crs: "EPSG:6675",
-    resolutionM: 1,
-    color: "#55A868",
   },
 ];

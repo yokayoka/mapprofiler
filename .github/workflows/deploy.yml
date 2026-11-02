@@ -25,7 +25,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test
+      # 公開版(地震前・地震後の2時期)→ dist/
       - run: npm run build
+      # 研究版(3時期・パスワード保護)→ dist/research/(005-public-and-protected-editions)。
+      # Secrets(RESEARCH_PASSWORD, RESTRICTED_CONFIG_JSON)が未設定だとこのステップが失敗し、
+      # 公開版を含めてデプロイされない(研究版が黙って消えるのを防ぐため)。
+      - run: npm run build:research
+        env:
+          RESEARCH_PASSWORD: ${{ secrets.RESEARCH_PASSWORD }}
+          RESTRICTED_CONFIG_JSON: ${{ secrets.RESTRICTED_CONFIG_JSON }}
+      # 誤公開検査: 研究限定データの所在・パスワードが平文で成果物に含まれていればデプロイを中止する。
+      - run: npm run check:leak
+        env:
+          RESEARCH_PASSWORD: ${{ secrets.RESEARCH_PASSWORD }}
+          RESTRICTED_CONFIG_JSON: ${{ secrets.RESTRICTED_CONFIG_JSON }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

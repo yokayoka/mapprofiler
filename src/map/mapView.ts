@@ -1,7 +1,11 @@
 import L from "leaflet";
-import { defaultTileLayerId, tileLayers } from "../config/datasets";
+import { defaultTileLayerId } from "../config/datasets";
+import type { TileLayerConfig } from "../types";
 import { createGlueTileLayer } from "./glueTileLayer";
-import { elevationChangeColorMapShader, elevationChangeLegendEntries } from "./elevationChangeShader";
+import {
+  elevationChangeColorMapShader,
+  elevationChangeLegendEntries,
+} from "./elevationChangeShader";
 import { currentLang, pick, t } from "../i18n/i18n";
 
 /**
@@ -45,10 +49,10 @@ export interface MapViewHandles {
  * 選択できるようにし、縮尺コントロール(FR-010)を追加する。タイル読み込みに失敗した場合は
  * フォールバック表示とし、アプリ全体は継続利用できる(Edge Cases, T033)。
  *
- * 背景タイルは運用者があらかじめ用意した候補(`tileLayers`)の中から選ぶ形式であり、
+ * 背景タイルは運用者があらかじめ用意した候補(`tileLayers`。版によって異なる — 005)の中から選ぶ形式であり、
  * 任意URLを自由入力できるUIは提供しない(FR-015)。
  */
-export function initMapView(containerId: string): MapViewHandles {
+export function initMapView(containerId: string, tileLayers: TileLayerConfig[]): MapViewHandles {
   const map = L.map(containerId).setView(DEFAULT_CENTER, DEFAULT_ZOOM);
 
   const baseLayers: Record<string, L.TileLayer> = {};

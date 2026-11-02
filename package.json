@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:research": "vite --mode research",
     "build": "tsc -b && vite build",
+    "build:research": "tsc -b && vite build --mode research --outDir dist/research --emptyOutDir false",
+    "build:all": "npm run build && npm run build:research && npm run check:leak",
+    "check:leak": "node scripts/check-restricted-leak.mjs dist",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
