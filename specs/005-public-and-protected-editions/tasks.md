@@ -83,7 +83,7 @@
 - [X] T024 [US3] `.github/workflows/deploy.yml` を更新: `npm run build` の後に `npm run build:research` と `npm run check:leak` を追加し、両ステップに `env: RESEARCH_PASSWORD: ${{ secrets.RESEARCH_PASSWORD }}`、`RESTRICTED_CONFIG_JSON: ${{ secrets.RESTRICTED_CONFIG_JSON }}` を渡す。Secrets 未設定時に研究版ビルドが失敗してデプロイされないことをコメントで明記する
 - [X] T025 [US3] `npm run preview` で `http://localhost:4173/` (公開版)と `http://localhost:4173/research/`(研究版、`restricted.enc.json` を相対パスで取得できること)を確認する
 - [x] T026 [US3] (運用・要確認)quickstart.md B-1〜B-2: 新プレフィックスへのコピー、`restricted.config.local.json` の更新、GitHub Secrets 登録。**コピーとSecrets登録は運用者の確認後に実施**
-- [ ] T027 [US3] (運用・要確認)quickstart.md B-3: `main` へマージ・デプロイ・両版の確認(公開版URLに研究版へのリンクがないことも確認)
+- [x] T027 [US3] (運用・要確認)quickstart.md B-3: `main` へマージ・デプロイ・両版の確認(公開版URLに研究版へのリンクがないことも確認)
 - [ ] T028 [US3] (運用・取り消し不可・要確認)quickstart.md B-4〜B-6: 旧オブジェクトと町野地区版の削除、`allUsers` を `roles/storage.legacyObjectReader` へ変更、1時間以上後に最終確認
 
 ---
