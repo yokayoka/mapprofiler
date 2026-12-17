@@ -107,7 +107,7 @@
 - [X] T031 [P] `README.md` を更新: 冒頭の説明を「公開版は地震前・地震後の2時期。豪雨後DEMは配布元の了承待ちのため研究版(パスワード保護)でのみ利用」に、運用者向け設定に研究版のビルド・秘密情報の置き場所・`check:leak` を追記し、詳細は `specs/005-public-and-protected-editions/quickstart.md` を参照させる。研究版のURL・パスワード・新プレフィックスは書かない。隆起補正セクションの「地震前DEMに加算」の説明は維持
 - [X] T032 [P] `.specify/memory/constitution.md` は変更しない(plan.md Constitution Check で整合確認済み)。代わりに plan.md の注記が最新であることを確認する
 - [X] T033 `npm run lint`、`npm run test`、`npm run build:all` がすべて成功することを確認する
-- [ ] T034 両版で既存機能(隆起補正、地形変化量、地質構造Φ・μ、KML/Shapefile、地図PNG、断面図PNG、線の色・太さ、フォントサイズ、言語切替)を目視確認する(SC-007、憲法 Workflow)
+- [X] T034 両版で既存機能(隆起補正、地形変化量、地質構造Φ・μ、KML/Shapefile、地図PNG、断面図PNG、線の色・太さ、フォントサイズ、言語切替)を目視確認する(SC-007、憲法 Workflow)
 
 ---
 
